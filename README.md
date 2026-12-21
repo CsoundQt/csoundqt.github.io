@@ -87,3 +87,22 @@ On every push to the `master` branch a GitHub Actions workflow builds the site
 (`.github/workflows/build-site.yml`) with `zensical build --strict` and
 publishes it with GitHub Pages. The workflow also copies the `.well-known/`
 folder (used for FlatHub verification) into the build output.
+
+## Hosting
+
+
+The site is also used for hosting the `getcsound` installer
+
+### Command Line Instal {.tabset}
+
+#### Linux / macOS
+
+```
+curl -fsSL https://csoundqt.github.io/getcsound.sh | bash
+```
+
+#### Windows
+
+```
+TODO
+```
