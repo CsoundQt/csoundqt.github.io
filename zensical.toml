@@ -1,0 +1,91 @@
+# Zensical configuration for the CsoundQt website
+[project]
+site_name = "CsoundQt"
+site_description = "CsoundQt is an IDE for csound, providing interactive widgets, autocomplete, plugin management and many other features"
+site_url = "https://csoundqt.github.io/"
+repo_url = "https://github.com/CsoundQt/CsoundQt"
+repo_name = "CsoundQt"
+edit_uri = ""
+copyright = "Copyright &copy; CsoundQt contributors &mdash; the CsoundQt application is licensed under the LGPL v2 or, at your option, GPLv3."
+
+nav = [
+  { "Home" = "index.md" },
+  { "About" = "about.md" },
+  { "Install" = "install.md" },
+  { "Contribute" = "contribute.md" },
+  { "Help" = "help.md" },
+  { "News" = [
+    { "Latest news" = "news/index.md" },
+  ] },
+  { "Reference" = [
+    { "Manual index" = "reference/index.md" },
+    { "Overview" = "reference/overview.md" },
+    { "Menus" = "reference/csoundqt-menus.md" },
+    { "Configure" = "reference/configuring-csoundqt.md" },
+    { "Tips and Tricks" = "reference/tips-and-tricks.md" },
+    { "Editor" = "reference/editor.md" },
+    { "Widgets" = "reference/widgets.md" },
+    { "Run" = "reference/run.md" },
+    { "Utilities" = "reference/utilities.md" },
+  ] },
+  { "Legacy documentation" = [
+    "legacy/index.md",
+    { "Overview" = "legacy/overview.md" },
+    { "Menus" = "legacy/csoundqt-menus.md" },
+    { "Configure" = "legacy/configuring-csoundqt.md" },
+    { "Tips and Tricks" = "legacy/tips-and-tricks.md" },
+    { "Editor" = "legacy/editor.md" },
+    { "Widgets" = "legacy/widgets.md" },
+    { "Run" = "legacy/run.md" },
+    { "Live Event Sheet" = "legacy/live-event-sheet.md" },
+    { "Python" = "legacy/python.md" },
+    { "Utilities" = "legacy/utilities.md" },
+    { "HTML5 support" = "legacy/html5-support.md" },
+  ] },
+]
+
+extra_javascript = [
+  "javascripts/nav-defaults.js",
+]
+
+[project.theme]
+language = "en"
+variant = "classic"
+features = [
+  "navigation.indexes",
+  "navigation.top",
+  "toc.follow",
+]
+
+[project.theme.palette]
+scheme = "default"
+primary = "green"
+accent = "light green"
+
+[project.plugins.search]
+
+[project.plugins.tags]
+
+[project.plugins.blog]
+blog_dir = "news"
+post_url_format = "{file}"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+footnotes = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight = {}
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/CsoundQt/CsoundQt"
+
+[project.plugins.offline]
+enabled = true
