@@ -93,7 +93,7 @@ folder (used for FlatHub verification) into the build output.
 
 The site is also used for hosting the `getcsound` installer
 
-### Command Line Instal {.tabset}
+### Command Line Instal
 
 #### Linux / macOS
 
