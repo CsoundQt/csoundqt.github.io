@@ -4,8 +4,7 @@ Source for the [CsoundQt](https://csoundqt.github.io) website, built with
 [Zensical](https://zensical.org). The site configuration lives in
 `zensical.toml`.
 
-This repository replaces the old [Pelican](https://getpelican.com)-based
-website. Content is organised under `docs/`:
+Content is organised under `docs/`:
 
 - top-level pages (`About`, `Install`, `Contribute`, `Help`) live directly
   under `docs/`
@@ -21,7 +20,7 @@ You need Python 3 and Zensical (`>= 0.1.7`, as used by the GitHub Actions
 workflow):
 
 ```sh
-$ pip install "zensical>=0.1.7"
+$ pip install zensical
 ```
 
 To preview the site locally while editing:
