@@ -1,40 +1,62 @@
 # CsoundQt website
 
 Source for the [CsoundQt](https://csoundqt.github.io) website, built with
-[MkDocs](https://www.mkdocs.org) and the
-[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme.
+[Zensical](https://zensical.org). The site configuration lives in
+`zensical.toml`.
 
 This repository replaces the old [Pelican](https://getpelican.com)-based
-website. Content that used to live in the Pelican site has been converted:
+website. Content is organised under `docs/`:
 
-- the top-level pages (`About`, `Install`, `Contribute`, `People`, `Help`)
-  live directly under `docs/`
+- top-level pages (`About`, `Install`, `Contribute`, `Help`) live directly
+  under `docs/`
 - the news/blog articles live under `docs/news/posts/`
-- the old (2015) manual pages are kept for reference under `docs/legacy/`
+- news authors are defined in `docs/news/.authors.yml`
+- images live under `docs/images/` and videos under `docs/videos/`
+- the current reference manual lives under `docs/reference/`
+- the old (2015) manual pages are kept under `docs/legacy/`
 
 ## How to change the site
 
-You need Python 3 and pip. Install the build dependencies:
+You need Python 3 and Zensical (`>= 0.1.7`, as used by the GitHub Actions
+workflow):
 
-```
-$ pip install -r requirements.txt
+```sh
+$ pip install "zensical>=0.1.7"
 ```
 
 To preview the site locally while editing:
 
-```
-$ make serve
+```sh
+$ zensical serve
 ```
 
 To build the static site into `site/`:
 
-```
-$ make build
+```sh
+$ zensical build --strict
+$ cp -r .well-known site/
 ```
 
-Add or edit Markdown files under `docs/`. News items go into `docs/news/posts/`
-and must start with YAML front matter containing at least `title` and `date`,
-for example:
+Add or edit Markdown files under `docs/`. The navigation is defined in
+`zensical.toml`.
+
+### Images and videos
+
+Store images in `docs/images/` and link them from content with
+`/images/<filename>` (news posts may also use `../../images/<filename>`).
+Store videos in `docs/videos/` and embed them from news posts with:
+
+```html
+<video controls preload="metadata" style="width:100%; max-width:960px;">
+  <source src="/videos/example.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+```
+
+### News posts
+
+News items go into `docs/news/posts/` and must start with YAML front matter
+containing at least `title`, `date` and `authors`, for example:
 
 ```yaml
 ---
@@ -47,13 +69,22 @@ tags:
 ---
 ```
 
-The navigation is defined in `mkdocs.yml`. Images referenced from content are
-stored in `docs/images/` and linked with site-relative paths such as
-`/images/screenshot.png`.
+Author keys must match an entry in `docs/news/.authors.yml`. The `avatar`
+field must be a full URL or an absolute site path — do not use a `data:` URI,
+because the blog theme prepends a relative path and the image will fail to
+load:
+
+```yaml
+authors:
+  tarmo:
+    name: Tarmo Johannes
+    description: Maintainer of CsoundQt
+    avatar: https://github.com/tarmoj.png
+```
 
 ## Publishing
 
-On every push to the `main` branch a GitHub Actions workflow builds the site
-(`.github/workflows/build-site.yml`) and publishes it with GitHub Pages.
-The workflow also copies the `.well-known/` folder (used for FlatHub
-verification) into the build output.
+On every push to the `master` branch a GitHub Actions workflow builds the site
+(`.github/workflows/build-site.yml`) with `zensical build --strict` and
+publishes it with GitHub Pages. The workflow also copies the `.well-known/`
+folder (used for FlatHub verification) into the build output.
